@@ -215,10 +215,12 @@ body, .topbar, section, .card, .btn-primary, .btn-ghost { transition: background
 .topbar { position: sticky; top: 0; z-index: 100; background: rgba(245,241,232,0.88); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border-bottom: 1px solid var(--line); padding: 18px clamp(20px, 4vw, 44px); display: flex; justify-content: space-between; align-items: center; gap: 18px; }
 [data-theme="dark"] .topbar { background: rgba(26,22,18,0.88); }
 .brand-link { display: flex; align-items: center; gap: 14px; }
-.brand-mark { display: inline-flex; align-items: baseline; gap: 4px; font-family: var(--f-display); font-weight: 700; font-size: 26px; letter-spacing: -0.025em; color: var(--ink); line-height: 1; }
-.brand-mark .gold { color: var(--gold); }
-.brand-mark .v-mark { display: inline-block; width: 18px; height: 18px; background: var(--teal); clip-path: polygon(0 0, 100% 0, 50% 100%); margin-left: 4px; vertical-align: middle; }
+.brand-logo { display: block; height: 48px; width: auto; }
+.brand-logo.dark-mode { display: none; }
+[data-theme="dark"] .brand-logo.light-mode { display: none; }
+[data-theme="dark"] .brand-logo.dark-mode { display: block; filter: brightness(1.4) contrast(1.1); }
 .brand-sub { font-family: var(--f-body); font-size: 10.5px; letter-spacing: 0.04em; color: var(--ink-mute); padding-left: 14px; border-left: 1px solid var(--line); font-weight: 500; }
+@media (max-width: 600px) { .brand-logo { height: 40px; } .brand-sub { display: none; } }
 .topbar-nav { display: flex; gap: 26px; align-items: center; }
 .topbar-nav a { font-family: var(--f-body); font-size: 13.5px; font-weight: 500; color: var(--ink-soft); position: relative; transition: color 0.25s; padding: 4px 0; }
 .topbar-nav a::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1.5px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
@@ -467,9 +469,8 @@ section.section { padding: clamp(80px, 11vh, 140px) clamp(20px, 5vw, 60px); posi
 .foot-grid { max-width: 1380px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.1fr; gap: 40px; }
 @media (max-width: 900px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 540px) { .foot-grid { grid-template-columns: 1fr; } }
-.foot-brand .mark { display: inline-flex; align-items: baseline; gap: 4px; font-family: var(--f-display); font-weight: 700; font-size: 36px; letter-spacing: -0.025em; margin-bottom: 18px; }
-.foot-brand .mark .gold { color: var(--gold); }
-.foot-brand .mark .v-mark { display: inline-block; width: 22px; height: 22px; background: var(--teal); clip-path: polygon(0 0, 100% 0, 50% 100%); margin-left: 6px; vertical-align: middle; }
+.foot-brand .foot-logo { display: block; height: 70px; width: auto; margin-bottom: 18px; }
+[data-theme="dark"] .foot-brand .foot-logo { filter: brightness(1.4) contrast(1.1); }
 .foot-brand p { font-size: 0.94rem; line-height: 1.65; color: var(--ink-soft); max-width: 38ch; margin-bottom: 22px; }
 .foot-social { display: inline-flex; gap: 10px; }
 .foot-social a { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bg-3); border: 1px solid var(--line); color: var(--ink-soft); transition: all 0.3s var(--ease); }
@@ -553,7 +554,8 @@ section.section { padding: clamp(80px, 11vh, 140px) clamp(20px, 5vw, 60px); posi
 
 <header class="topbar">
   <a href="#" class="brand-link" aria-label="Refugio Activo">
-    <span class="brand-mark">Refugio<span class="v-mark"></span></span>
+    <img class="brand-logo light-mode" src="assets/logo/refugio-activo-real.png" alt="Refugio Activo · Atelier de arquitectura y construcción"/>
+    <img class="brand-logo dark-mode" src="assets/logo/refugio-activo-real.png" alt="Refugio Activo"/>
     <span class="brand-sub">Atelier · Arquitectura &amp; Construcción</span>
   </a>
   <nav class="topbar-nav">
@@ -609,7 +611,7 @@ section.section { padding: clamp(80px, 11vh, 140px) clamp(20px, 5vw, 60px); posi
 
     <div class="hero-media-wrap" id="heroMediaWrap">
       <div class="hero-media" id="heroMedia">
-        <img src="assets/photos/taller-revestimientos.jpeg" alt="Refugio Activo · taller de fabricación de revestimientos de madera laminada en Santiago"/>
+        <img src="assets/photos/hf-hero-cabin.jpeg" alt="Refugio Activo · vivienda Passive House en bosque nativo del sur de Chile · atardecer dorado"/>
       </div>
       <span class="hero-media-badge">Atelier · live craft</span>
       <div class="hero-kpi-float">
@@ -636,7 +638,7 @@ section.section { padding: clamp(80px, 11vh, 140px) clamp(20px, 5vw, 60px); posi
   <div class="section-inner">
     <div class="concept-grid">
       <div class="concept-media reveal-up">
-        <img src="assets/photos/proyecto-1.jpeg" alt="Proyecto Refugio Activo · vivienda Passive House en el sur de Chile"/>
+        <img src="assets/photos/hf-cabin-twilight.jpeg" alt="Refugio Activo · vivienda Passive House al atardecer con bosque nativo y cordillera"/>
         <span class="concept-media-stamp">Passive House</span>
       </div>
       <div>
@@ -724,19 +726,19 @@ section.section { padding: clamp(80px, 11vh, 140px) clamp(20px, 5vw, 60px); posi
       </article>
       <article class="process-step reveal-up">
         <span class="step-num">02 · anteproyecto</span>
-        <div class="visual"><img src="assets/photos/foto-01-edit.png" alt="Refugio Activo · presentación anteproyecto"/></div>
+        <div class="visual"><img src="assets/photos/hf-anteproyecto.jpeg" alt="Refugio Activo · escritorio de atelier con planos, maqueta y herramientas de diseño arquitectónico"/></div>
         <h4>Diseño &amp; renders</h4>
         <p>Anteproyecto, renders 3D, especificaciones técnicas. Aprobamos juntos cada detalle antes de fabricar.</p>
       </article>
       <article class="process-step reveal-up">
         <span class="step-num">03 · taller</span>
-        <div class="visual"><img src="assets/photos/taller-maderas-laminadas.png" alt="Refugio Activo · taller de madera laminada"/></div>
+        <div class="visual"><img src="assets/photos/hf-taller.jpeg" alt="Refugio Activo · taller artesanal en Santiago con vigas de madera laminada"/></div>
         <h4>Fabricación en taller</h4>
         <p>Madera laminada, revestimientos y mobiliario se fabrican en taller Santiago. Calidad controlada.</p>
       </article>
       <article class="process-step reveal-up">
         <span class="step-num">04 · faena</span>
-        <div class="visual"><img src="assets/photos/proyecto-2.jpeg" alt="Refugio Activo · obra en faena"/></div>
+        <div class="visual"><img src="assets/photos/hf-construccion.jpeg" alt="Refugio Activo · obra en faena con vigas glulam y estructura de madera"/></div>
         <h4>Construcción &amp; entrega</h4>
         <p>Ensamblamos en sitio con equipo propio. Reportes semanales. Entrega llave en mano, lista para habitar.</p>
       </article>
@@ -799,30 +801,30 @@ section.section { padding: clamp(80px, 11vh, 140px) clamp(20px, 5vw, 60px); posi
     </div>
     <div class="portfolio-grid">
       <a href="#contacto" class="portfolio-tile t1 reveal-up">
-        <img src="assets/photos/img-0260.jpeg" alt="Refugio Activo · vivienda Passive House"/>
+        <img src="assets/photos/hf-cabin-twilight.jpeg" alt="Refugio Activo · vivienda Passive House con cordillera al atardecer"/>
         <div class="overlay">
           <span class="tag">Vivienda · Sur de Chile</span>
-          <h4>Refugio del bosque · entrega 2024</h4>
+          <h4>Refugio del bosque · cordillera nevada</h4>
         </div>
       </a>
       <a href="#contacto" class="portfolio-tile t2 reveal-up">
-        <img src="assets/photos/proyecto-1.jpeg" alt="Refugio Activo · proyecto en construcción"/>
+        <img src="assets/photos/hf-interior.jpeg" alt="Refugio Activo · interior doble altura con chimenea de piedra"/>
         <div class="overlay">
-          <span class="tag">En obra</span>
+          <span class="tag">Interior · Living doble altura</span>
           <h4>Casa mirador · Puerto Varas</h4>
         </div>
       </a>
       <a href="#contacto" class="portfolio-tile t3 reveal-up">
-        <img src="assets/photos/taller-maderas-laminadas.png" alt="Refugio Activo · taller maderas laminadas"/>
+        <img src="assets/photos/hf-taller.jpeg" alt="Refugio Activo · taller Santiago con vigas laminadas"/>
         <div class="overlay">
           <span class="tag">Taller · Santiago</span>
           <h4>Estructura laminada</h4>
         </div>
       </a>
       <a href="#contacto" class="portfolio-tile t4 reveal-up">
-        <img src="assets/photos/proyecto-2.jpeg" alt="Refugio Activo · obra terminada"/>
+        <img src="assets/photos/hf-construccion.jpeg" alt="Refugio Activo · construcción de estructura glulam en sitio"/>
         <div class="overlay">
-          <span class="tag">Vivienda · entrega final</span>
+          <span class="tag">En obra · estructura glulam</span>
           <h4>Refugio Lomas Panorámicas</h4>
         </div>
       </a>
@@ -985,7 +987,7 @@ section.section { padding: clamp(80px, 11vh, 140px) clamp(20px, 5vw, 60px); posi
 <footer class="foot">
   <div class="foot-grid">
     <div class="foot-brand">
-      <div class="mark">Refugio<span class="v-mark"></span></div>
+      <img class="foot-logo" src="assets/logo/refugio-activo-real.png" alt="Refugio Activo · Atelier"/>
       <p>Atelier de arquitectura, construcción y mobiliario · Passive House térmicas, llave en mano, materiales locales · 17 años de experiencia en Chile.</p>
       <div class="foot-social">
         <a href="https://www.instagram.com/refugioactivo/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.2-.1 1.6-.1 4.8-.1zm0 3.6c-3.4 0-6.2 2.8-6.2 6.2s2.8 6.2 6.2 6.2 6.2-2.8 6.2-6.2-2.8-6.2-6.2-6.2zm0 10.2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm6.4-10.4c-.8 0-1.4.6-1.4 1.4s.6 1.4 1.4 1.4 1.4-.6 1.4-1.4-.6-1.4-1.4-1.4z"/></svg></a>
